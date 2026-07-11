@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>モックアップラジオ 3周年 — 160エピソードの記録</title>
+<meta name="description" content="毎週月曜、一度も欠かさず160エピソード。sugiweのポッドキャスト「モックアップラジオ」3年間の全記録を分析した3周年記念ページ。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="モックアップラジオ 3周年 — 160エピソードの記録">
+<meta property="og:description" content="毎週月曜、一度も欠かさず160エピソード。sugiweのポッドキャスト「モックアップラジオ」3年間の全記録を分析した3周年記念ページ。">
+<meta property="og:url" content="https://sugiwe.github.io/mockup-radio-3rd/">
+<meta property="og:image" content="https://sugiwe.github.io/mockup-radio-3rd/ogp.png">
+<meta property="og:site_name" content="モックアップラジオ">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📻</text></svg>">
+
+<style>
+:root{
+  --page:#fbfaf7; --surface:#ffffff; --ink:#1c1913; --ink2:#57534a; --muted:#8d887c;
+  --accent:#eda100; --accent-deep:#8f6200; --grid:#e8e5dc; --hairline:rgba(28,25,19,.10);
+  --s1:#2a78d6; --s2:#1baf7a; --s3:#4a3aa7; --s4:#eb6834;
+  --quote-bg:#f5f1e6;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --page:#141210; --surface:#1f1c18; --ink:#f2efe8; --ink2:#b9b3a6; --muted:#857f72;
+    --accent:#e8a800; --accent-deep:#e8a800; --grid:#2e2a24; --hairline:rgba(242,239,232,.12);
+    --s1:#3987e5; --s2:#199e70; --s3:#9085e9; --s4:#d95926;
+    --quote-bg:#231f1a;
+  }
+}
+:root[data-theme="dark"]{
+  --page:#141210; --surface:#1f1c18; --ink:#f2efe8; --ink2:#b9b3a6; --muted:#857f72;
+  --accent:#e8a800; --accent-deep:#e8a800; --grid:#2e2a24; --hairline:rgba(242,239,232,.12);
+  --s1:#3987e5; --s2:#199e70; --s3:#9085e9; --s4:#d95926;
+  --quote-bg:#231f1a;
+}
+:root[data-theme="light"]{
+  --page:#fbfaf7; --surface:#ffffff; --ink:#1c1913; --ink2:#57534a; --muted:#8d887c;
+  --accent:#eda100; --accent-deep:#8f6200; --grid:#e8e5dc; --hairline:rgba(28,25,19,.10);
+  --s1:#2a78d6; --s2:#1baf7a; --s3:#4a3aa7; --s4:#eb6834;
+  --quote-bg:#f5f1e6;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--page); color:var(--ink);
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic Medium","Yu Gothic",system-ui,sans-serif;
+  font-size:16px; line-height:1.9; font-feature-settings:"palt";
+}
+.wrap{max-width:960px; margin:0 auto; padding:0 20px}
+.prose{max-width:720px; margin:0 auto}
+a{color:var(--accent-deep); text-decoration-color:var(--hairline); text-underline-offset:3px}
+a:hover{text-decoration-color:var(--accent-deep)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+/* ---------- hero ---------- */
+header{padding:72px 0 8px; text-align:center}
+.eyebrow{font-size:12px; letter-spacing:.22em; color:var(--muted); margin:0 0 20px}
+.hero-title{margin:0; font-weight:800; font-size:clamp(34px,6vw,58px); line-height:1.25; text-wrap:balance; letter-spacing:.02em}
+.hero-title .accent{color:var(--accent-deep)}
+.hero-sub{color:var(--ink2); margin:16px auto 0; max-width:600px; font-size:15px; text-wrap:balance}
+.hero-num{font-variant-numeric:tabular-nums}
+
+/* ---------- waveform strip ---------- */
+.strip-block{margin:56px auto 0}
+.strip{
+  display:flex; align-items:flex-end; gap:2px; height:180px;
+  padding:0 2px; border-bottom:2px solid var(--grid);
+}
+.strip .bar{
+  flex:1 1 0; min-width:1px; background:var(--accent); border-radius:2px 2px 0 0;
+  cursor:pointer; transition:opacity .15s; border:0; padding:0; display:block;
+}
+.strip .bar.milestone{background:var(--ink)}
+.strip:hover .bar{opacity:.45}
+.strip .bar:hover,.strip .bar:focus-visible{opacity:1}
+.strip-caption{display:flex; justify-content:space-between; color:var(--muted); font-size:12px; margin-top:8px; font-variant-numeric:tabular-nums}
+.strip-legend{color:var(--ink2); font-size:13px; margin-top:4px; text-align:center}
+.strip-legend .sw{display:inline-block; width:10px; height:10px; border-radius:2px; vertical-align:-1px; margin:0 4px 0 12px}
+#tooltip{
+  position:fixed; pointer-events:none; z-index:10; display:none;
+  background:var(--surface); color:var(--ink); border:1px solid var(--hairline);
+  border-radius:8px; padding:8px 12px; font-size:13px; line-height:1.5;
+  box-shadow:0 4px 16px rgba(0,0,0,.12); max-width:280px;
+}
+#tooltip .tt-meta{color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums}
+
+/* ---------- sections ---------- */
+section{padding:64px 0 0}
+h2{font-size:clamp(22px,3.4vw,28px); font-weight:800; margin:0 0 8px; letter-spacing:.02em; text-wrap:balance}
+.kicker{font-size:12px; letter-spacing:.2em; color:var(--accent-deep); font-weight:600; margin:0 0 10px}
+.lede{color:var(--ink2); margin:0 0 32px; max-width:640px}
+
+/* stat tiles */
+.tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-top:32px}
+.tile{background:var(--surface); border:1px solid var(--hairline); border-radius:12px; padding:20px 22px}
+.tile .v{font-size:clamp(24px,3.2vw,32px); font-weight:800; line-height:1.2; letter-spacing:.01em; white-space:nowrap}
+.tile .v small{font-size:.55em; font-weight:700; color:var(--ink2); margin-left:2px}
+.tile .k{color:var(--muted); font-size:13px; margin-top:6px; line-height:1.5}
+.tile.hl{background:var(--accent); border-color:transparent}
+.tile.hl .v,.tile.hl .k{color:#1c1913}
+
+/* theme bars */
+.bars{margin-top:36px; display:grid; gap:12px}
+.brow{display:grid; grid-template-columns:minmax(150px,220px) 1fr 3ch; align-items:center; gap:12px; font-size:14px}
+.brow .lbl{color:var(--ink2); line-height:1.4}
+.brow .track{height:22px; display:flex; align-items:center}
+.brow .fill{height:100%; background:var(--accent); border-radius:0 4px 4px 0; min-width:3px}
+.brow .val{font-variant-numeric:tabular-nums; font-weight:700; text-align:right}
+.chart-note{color:var(--muted); font-size:12.5px; margin-top:16px}
+
+/* slope chart */
+.slope-wrap{background:var(--surface); border:1px solid var(--hairline); border-radius:12px; padding:28px 20px 12px; margin-top:36px; overflow-x:auto}
+.slope-svg{display:block; margin:0 auto; max-width:100%}
+.legend{display:flex; flex-wrap:wrap; gap:8px 20px; justify-content:center; padding:14px 0 8px; font-size:13px; color:var(--ink2)}
+.legend .sw{display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; vertical-align:-1px}
+details.tbl{margin-top:14px; font-size:13.5px}
+details.tbl summary{color:var(--muted); cursor:pointer}
+details.tbl table{border-collapse:collapse; margin-top:10px; font-variant-numeric:tabular-nums}
+details.tbl th,details.tbl td{border:1px solid var(--grid); padding:6px 14px; text-align:right}
+details.tbl th:first-child,details.tbl td:first-child{text-align:left}
+
+/* acts / timeline */
+.acts{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:36px}
+.act{background:var(--surface); border:1px solid var(--hairline); border-radius:12px; padding:24px}
+.act .num{font-size:13px; font-weight:700; color:var(--accent-deep); letter-spacing:.12em}
+.act h3{margin:6px 0 4px; font-size:19px}
+.act .span{color:var(--muted); font-size:12.5px; font-variant-numeric:tabular-nums}
+.act ul{margin:16px 0 0; padding:0; list-style:none; font-size:14px; color:var(--ink2)}
+.act li{padding:7px 0; border-top:1px solid var(--grid); line-height:1.6}
+.act li b{color:var(--ink); font-weight:700}
+
+/* quotes */
+.quotes{display:grid; gap:16px; margin-top:36px}
+blockquote{
+  margin:0; background:var(--quote-bg); border-radius:12px; padding:28px 30px;
+  font-family:"Hiragino Mincho ProN","Yu Mincho",serif; font-size:17px; line-height:2.1;
+}
+blockquote p{margin:0; text-wrap:pretty}
+blockquote footer{
+  font-family:"Hiragino Sans","Yu Gothic",sans-serif; font-size:12.5px; color:var(--muted);
+  margin-top:14px; line-height:1.5;
+}
+blockquote footer a{color:var(--muted)}
+
+/* series cards */
+.chips{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:12px; margin-top:36px}
+.chip{background:var(--surface); border:1px solid var(--hairline); border-radius:12px; padding:18px 20px; font-size:14px; color:var(--ink2); line-height:1.7}
+.chip b{display:block; color:var(--ink); font-size:15px; margin-bottom:4px}
+
+/* loop callout */
+.loop{
+  margin-top:64px; border-radius:16px; padding:44px 36px; text-align:center;
+  background:var(--ink); color:var(--page);
+}
+.loop .kicker{color:var(--accent)}
+.loop p{max-width:560px; margin:8px auto 0; color:inherit}
+.loop .big{font-size:clamp(19px,3vw,24px); font-weight:800; line-height:1.8; margin-top:4px; text-wrap:balance}
+.loop .arrow{color:var(--accent); font-weight:800}
+
+/* plan */
+ol.plan{margin:32px 0 0; padding:0; list-style:none; counter-reset:step; max-width:680px}
+ol.plan li{
+  counter-increment:step; padding:16px 0 16px 56px; position:relative;
+  border-top:1px solid var(--grid); line-height:1.7;
+}
+ol.plan li::before{
+  content:counter(step); position:absolute; left:0; top:14px;
+  width:34px; height:34px; border-radius:50%; background:var(--accent); color:#1c1913;
+  font-weight:800; font-size:15px; display:flex; align-items:center; justify-content:center;
+  font-variant-numeric:tabular-nums;
+}
+ol.plan b{font-weight:700}
+ol.plan .t{color:var(--muted); font-size:12.5px; margin-left:8px; font-variant-numeric:tabular-nums}
+
+footer.page{
+  margin-top:88px; padding:36px 0 56px; border-top:1px solid var(--grid);
+  color:var(--muted); font-size:12.5px; text-align:center; line-height:2;
+}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+@media (max-width:560px){
+  .strip{height:130px; gap:1px}
+  .brow{grid-template-columns:minmax(110px,140px) 1fr 3ch; font-size:12.5px}
+  blockquote{padding:22px 20px; font-size:15.5px}
+}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">モックアップラジオ &nbsp;2023.7.18 – 2026.7&nbsp; PODCAST ANNIVERSARY</p>
+  <h1 class="hero-title">毎週月曜、一度も欠かさず。<br><span class="accent hero-num">160</span>エピソードで迎える<span class="accent">3周年</span></h1>
+  <p class="hero-sub">sugiweが色々話したりするラジオ「モックラ」の3年間を、全160エピソードの記録から振り返る。</p>
+</header>
+
+<div class="strip-block">
+  <div class="strip" id="strip" role="img" aria-label="全160エピソードを配信順に並べた棒グラフ。棒の高さはエピソードの長さ"></div>
+  <div class="strip-caption"><span>#0 · 2023-07-18</span><span>#159 · 2026-07-05</span></div>
+  <p class="strip-legend">1本＝1エピソード、高さ＝収録の長さ<span class="sw" style="background:var(--ink)"></span>節目・転機の回（タップでLISTENへ）</p>
+</div>
+<div id="tooltip"></div>
+
+<section>
+  <p class="kicker">BY THE NUMBERS</p>
+  <h2>数字で見る3年間</h2>
+  <p class="lede">第0回で掲げた目標は「まずは何回か配信を続けてみる」。その結果がこの数字。</p>
+  <div class="tiles">
+    <div class="tile hl"><div class="v">7<small>日</small></div><div class="k">配信間隔の最大値。<br>3年間、一度も週を落とさず</div></div>
+    <div class="tile"><div class="v">160<small>本</small></div><div class="k">第0回〜第159回</div></div>
+    <div class="tile"><div class="v">28<small>時間</small>53<small>分</small></div><div class="k">総収録時間</div></div>
+    <div class="tile"><div class="v">10.8<small>分</small></div><div class="k">平均エピソード長</div></div>
+    <div class="tile"><div class="v">1:08:21</div><div class="k">最長 #143 就職発表回<br>（最短は #0「始めます」2:40）</div></div>
+    <div class="tile"><div class="v">9<small>時間台</small></div><div class="k">年間収録時間は3年連続で9時間台。驚異の安定ペース</div></div>
+  </div>
+</section>
+
+<section>
+  <p class="kicker">THEMES</p>
+  <h2>何の話をしてきたか</h2>
+  <p class="lede">全160本のタイトルと総括文からテーマを分類（1本に複数テーマあり）。ポッドキャストについて話すポッドキャストとして始まり、生活・作品・学びの記録へ。</p>
+  <div class="bars" id="bars"></div>
+  <p class="chart-note">集計＝該当テーマに触れたエピソード数（重複あり）／出典：各エピソードの総括文</p>
+</section>
+
+<section>
+  <p class="kicker">SHIFT</p>
+  <h2>3年で変わったこと</h2>
+  <p class="lede">年ごとのテーマ出現数を結ぶと、番組の変化がそのまま見える。AIの話は1年目にたった1回、3年目には14回。プログラミングの話は卒業・就職の年に倍増した。</p>
+  <div class="slope-wrap">
+    <svg class="slope-svg" id="slope" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="主要4テーマの年別出現数の推移を示すスロープチャート"></svg>
+    <div class="legend" id="slope-legend"></div>
+    <details class="tbl">
+      <summary>データを表で見る</summary>
+      <table>
+        <thead><tr><th>テーマ</th><th>1年目</th><th>2年目</th><th>3年目</th></tr></thead>
+        <tbody>
+          <tr><td>ポッドキャスト・発信</td><td>36</td><td>20</td><td>20</td></tr>
+          <tr><td>プログラミング・技術</td><td>9</td><td>13</td><td>24</td></tr>
+          <tr><td>日記・記録</td><td>11</td><td>9</td><td>17</td></tr>
+          <tr><td>AI・生成AI</td><td>1</td><td>4</td><td>14</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </div>
+</section>
+
+<section>
+  <p class="kicker">THREE ACTS</p>
+  <h2>3年間を3幕で</h2>
+  <div class="acts">
+    <div class="act">
+      <div class="num">第1幕</div>
+      <h3>立ち上げ</h3>
+      <div class="span">2023.7 – 2024.7 ／ 57本</div>
+      <ul>
+        <li><b>#0</b> 仕事のプロジェクトをきっかけに開始。裏目標は「話す練習」</li>
+        <li><b>#7</b> 開始直後のLISTENホスティングへ移行</li>
+        <li><b>#27</b> 初めてのおたより</li>
+        <li><b>#31</b> アカウント名を「sugiwe」に刷新</li>
+        <li><b>#50</b> 母からLINE、父からスター。ポッドキャスト親孝行の実感</li>
+      </ul>
+    </div>
+    <div class="act">
+      <div class="num">第2幕</div>
+      <h3>定着と広がり</h3>
+      <div class="span">2024.7 – 2025.7 ／ 52本</div>
+      <ul>
+        <li><b>#78</b> 念願のダイナミックマイク導入</li>
+        <li><b>#82</b> 初ゲスト回：junebokuさんと愛知県方言クイズ</li>
+        <li><b>#84</b> 帰り道収録スタイルが加わる</li>
+        <li><b>#100</b> 収録の最後に「今気づいたんですけど、第100回ですね」</li>
+        <li><b>#104</b> Claude Code初登場。AI開発時代の幕開け</li>
+      </ul>
+    </div>
+    <div class="act">
+      <div class="num">第3幕</div>
+      <h3>転機</h3>
+      <div class="span">2025.7 – 2026.7 ／ 51本</div>
+      <ul>
+        <li><b>#108</b> 「ポッドキャスト駆動開発」を宣言</li>
+        <li><b>#127</b> フィヨルドブートキャンプ卒業。4年1ヶ月・2,490時間</li>
+        <li><b>#143</b> 「4月から就職してWebエンジニアになります」（68分の特別回）</li>
+        <li><b>#144</b> 交換日記アプリ「coconikki」を発表</li>
+        <li><b>#150</b> AI時代に、自分の言葉で発信する価値を再確認</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="prose">
+  <p class="kicker">IN THEIR WORDS</p>
+  <h2>ことばの記録</h2>
+  <p class="lede">文字起こしから拾った、3年間を象徴することば。</p>
+  <div class="quotes">
+    <blockquote>
+      <p>まずは何回か配信を続けてみるということを目標にしてやってみて、どれだけ続けられるかというのはその後で考えようかなというふうに思っています。</p>
+      <footer>#0「始めます」（2023.7.18）—— この160週後に3周年を迎える</footer>
+    </blockquote>
+    <blockquote>
+      <p>聞いてたらいいかなぐらいの気持ちでいたんですけど、母の話をポッドキャスト内で言及した時に感想をLINEで送ってくれた。聞いててくれたんだっていうのが結構嬉しかったですね。</p>
+      <footer>#50「50回続けられました」—— ポッドキャストという名の親孝行</footer>
+    </blockquote>
+    <blockquote>
+      <p>オンライン上に日記とか自分の考えていることをポンって置いておく。それを偶然見てくれたことによって、ちょっとした縁だったりとか繋がりとかができるっていうのはすごい嬉しい。</p>
+      <footer>#90「僕らが日記を書く理由」—— ブロードキャスト型のやりとり</footer>
+    </blockquote>
+    <blockquote>
+      <p>知識が広がって自分の円が大きくなればなるほど円周が広くなっていくから、その周りの分からないことがより分からなくなっていく。</p>
+      <footer>#143「4月から就職してWebエンジニアになります」—— 就職を決めた「円周の比喩」</footer>
+    </blockquote>
+    <blockquote>
+      <p>AIが何でも書いてくれるから故に、自分自身で何かを書くとか発信するっていう、そこへの価値を改めて感じるようになった。</p>
+      <footer>#150「モックラ150回配信に寄せて」—— 始まりはSNSへのカウンター、いまはAIへのアンサー</footer>
+    </blockquote>
+  </div>
+</section>
+
+<section>
+  <p class="kicker">RUNNING GAGS</p>
+  <h2>定番とシリーズ</h2>
+  <p class="lede">3年間、繰り返し登場してきた話題たち。</p>
+  <div class="chips">
+    <div class="chip"><b>朝ドラ観測所</b>らんまん→虎に翼→あんぱん→ばけばけ。家族で号泣した虎に翼から、3年間途切れなく定点観測</div>
+    <div class="chip"><b>『ふつうの軽音部』応援団</b>ジャンプルーキー時代（#6）から激推し→ジャンプ＋移籍→次にくるマンガ大賞1位までを見届けた7回</div>
+    <div class="chip"><b>舌下免疫療法の経過報告</b>#45で決意、#63で開始、#108で1年経過、#114で娘も。毎春の花粉とともに</div>
+    <div class="chip"><b>ブックサンタ</b>#25・#69・#123。娘と本を選ぶ、年末の風物詩</div>
+    <div class="chip"><b>Kaigi on Rails</b>#19・#71・#119で毎年参加報告。デザイナー＆スタッフから、次は参加者へ</div>
+    <div class="chip"><b>オセロとチェスの空想</b>#3「五次元チェスと分岐オセロ」→#41「途中で白黒交代するオセロ」</div>
+    <div class="chip"><b>川柳ブーム</b>#114でハマり、#117、#126妖怪川柳コンテストへ。「霊圧を 感じる朝の Disco」</div>
+    <div class="chip"><b>娘の成長記録</b>運動会、ピアノ発表会、1人部屋、サンタの機密漏洩、Geminiと遊ぶ——8歳から10歳の3年間</div>
+  </div>
+</section>
+
+<div class="loop">
+  <p class="kicker">FULL CIRCLE</p>
+  <p class="big">#2「早起き生活について」<span class="arrow"> → </span>#159「早起きができなくなってきた」</p>
+  <p>3年かけて一周まわって、同じテーマに戻ってきた（しかも中身は正反対）。4年目もきっと、早起きの話をしている。</p>
+</div>
+
+<section class="prose">
+  <p class="kicker">EPISODE PLAN</p>
+  <h2>3周年振り返り回・構成案</h2>
+  <p class="lede">このページの分析をもとにした、15分想定のたたき台。</p>
+  <ol class="plan">
+    <li><b>オープニング</b><span class="t">1分</span><br>「まずは何回か続けてみる」と言って始めた番組が、160本になりました</li>
+    <li><b>数字で見るモックラ</b><span class="t">3分</span><br>160本・28時間53分・平均10.8分。そして配信間隔の最大値は「7日」——一度も週を落としていない</li>
+    <li><b>3年間を3幕で</b><span class="t">5分</span><br>立ち上げ（機材とロゴの話ばかり）→定着（ゲスト回・100回）→転機（卒業・就職・coconikki）</li>
+    <li><b>よく話したテーマTOP5</b><span class="t">3分</span><br>ランキング形式で発表。AIの話は1年目1回→3年目14回という変化ネタ</li>
+    <li><b>変わったこと／変わらないこと</b><span class="t">2分</span><br>デザイナー→エンジニア、コンデンサー→ダイナミックマイク ／ 週1配信、娘の話、ことばへの好奇心</li>
+    <li><b>オチ：円環の発見</b><span class="t">1分</span><br>#2とほぼ同じテーマで3年目が終わった話。4年目の抱負は「早起きを取り戻す」</li>
+    <li><b>感謝とこれから</b><br>親も含めたリスナーへ。「毎週の公開日記」をこれからも</li>
+  </ol>
+</section>
+
+<footer class="page">
+  モックアップラジオ 3周年記念ページ ／ データ出典：<a href="https://listen.style/p/mockup">LISTEN 番組ページ</a>の全160エピソード総括文＋節目9回の文字起こし全文<br>
+  集計・分析：2026年7月 ／ 分類は総括文ベースの自動タグ付け（1エピソード複数テーマあり）
+</footer>
+
+</div>
+
+<script>
+const EPS = [[0,"始めます","2023-07-18",160,"https://listen.style/p/mockup/g6tuwa2m"],[1,"僕とポッドキャスト（聴くようになったきっかけや、ポッドキャストのロゴデザイン）","2023-07-18",407,"https://listen.style/p/mockup/ef3fmbqe"],[2,"早起き生活について","2023-07-18",602,"https://listen.style/p/mockup/0lurncpz"],[3,"五次元チェスと分岐オセロ","2023-07-20",542,"https://listen.style/p/mockup/8xfkryln"],[4,"RRRと混雑シーズンの映画","2023-07-23",431,"https://listen.style/p/mockup/37ule25u"],[5,"fukabori.fmの公開収録とステッカースポンサー","2023-07-25",375,"https://listen.style/p/mockup/3ftoxebl"],[6,"漫画「ふつうの軽音部」と、複利的に強くなる若い頃の感動","2023-07-30",776,"https://listen.style/p/mockup/heveruog"],[7,"LISTENやその他のPodcastホスティング / SUZURIでショップを立ち上げた","2023-08-06",523,"https://listen.style/p/mockup/ew9ofcf3"],[8,"口ばしに入るだけの水を運ぶ","2023-08-13",615,"https://listen.style/p/mockup/vsubxxqi"],[9,"ふたつのブートキャンプ","2023-08-20",441,"https://listen.style/p/mockup/whpwym6e"],[10,"モックアップラジオを良くするためにできそうなこと","2023-08-27",833,"https://listen.style/p/mockup/4iq0fzdi"],[11,"映画「英国王のスピーチ」はオススメです","2023-09-03",699,"https://listen.style/p/mockup/6apajdse"],[12,"「まで」はいつまで？","2023-09-10",440,"https://listen.style/p/mockup/n4qs6ibu"],[13,"音割れ問題、LIGHTHOUSE、解約しやすさ","2023-09-17",686,"https://listen.style/p/mockup/nui0n4cg"],[14,"アプリ「MUSEUM」「ALBUS」はオススメです","2023-09-24",638,"https://listen.style/p/mockup/zxiedggh"],[15,"らんまんロス、リベンジオムライス","2023-10-02",430,"https://listen.style/p/mockup/kdqxwwef"],[16,"Scrapboxで日記を書き始めて1年が経過した","2023-10-08",496,"https://listen.style/p/mockup/7ucgfh7p"],[17,"祭りの気配、葬送のフリーレン11巻のカラー表現","2023-10-15",600,"https://listen.style/p/mockup/0httsprz"],[18,"コンパクトな運動会、ほしい誕生日プレゼントが無い","2023-10-23",463,"https://listen.style/p/mockup/2ibiw9nk"],[19,"Kaigi on Rails 2023 に参加した話","2023-10-29",492,"https://listen.style/p/mockup/x1o7kgpj"],[20,"くるりのえいがと、推しを摂取するパワーについて","2023-11-05",561,"https://listen.style/p/mockup/oi3wufgg"],[21,"一足早いクリスマス気分、現実世界のマイクミュート","2023-11-12",521,"https://listen.style/p/mockup/o2kkjxmn"],[22,"22.「しずかなインターネット」はオススメです","2023-11-20",853,"https://listen.style/p/mockup/wqy1pknc"],[23,"クリスマスの機密漏洩、欲しかったけど買ってないもの2023","2023-11-27",1013,"https://listen.style/p/mockup/bjc6eskh"],[24,"ベスト・オブ・2023（料理編）","2023-12-03",675,"https://listen.style/p/mockup/mmwzgqjk"],[25,"ブックサンタとベスト・オブ・2023（漫画編）","2023-12-10",685,"https://listen.style/p/mockup/y7injlpg"],[26,"LISTENの話とベスト・オブ・2023（モックラ編）","2023-12-17",819,"https://listen.style/p/mockup/sco8lb7u"],[27,"27.「大丈夫」って言っちゃう話、おたより紹介","2023-12-24",462,"https://listen.style/p/mockup/l0padthz"],[28,"2023年の振り返り","2023-12-31",791,"https://listen.style/p/mockup/oervfrhh"],[29,"RSSフィードリーダーとインターネットの受発信","2024-01-07",669,"https://listen.style/p/mockup/w1zkf8kt"],[30,"ポッドキャストで近況報告、今年の目標の立て方","2024-01-14",561,"https://listen.style/p/mockup/yvwzb9ik"],[31,"自身のアカウント名を刷新","2024-01-21",702,"https://listen.style/p/mockup/m6n29ckq"],[32,"イベント目白押しの土日","2024-01-28",485,"https://listen.style/p/mockup/cd7yzlb9"],[33,"恵方はどっちが多い、目標の振り返りと調整","2024-02-04",546,"https://listen.style/p/mockup/9gl4u1t1"],[34,"後厄祓い、猫を愛でる感受性","2024-02-11",484,"https://listen.style/p/mockup/jpoxmrlg"],[35,"小説「本心」はオススメです","2024-02-18",520,"https://listen.style/p/mockup/ihsofyax"],[36,"喉、ピアノ、アカウント名","2024-02-25",504,"https://listen.style/p/mockup/8pv21w8i"],[37,"「自分の親に読んで欲しかった本」はオススメです","2024-03-03",775,"https://listen.style/p/mockup/fnnkckyd"],[38,"「進撃の巨人」オープニング曲で感じた世界の見え方の相違","2024-03-10",518,"https://listen.style/p/mockup/pb8ymto1"],[39,"「魔女の宅急便」で好きなのはキキの表情の変化","2024-03-17",514,"https://listen.style/p/mockup/kpg6s9sb"],[40,"ポジティブな告げ口を言い表す言葉が欲しい","2024-03-24",535,"https://listen.style/p/mockup/gwtutmm3"],[41,"途中で白黒交代するオセロ","2024-03-31",472,"https://listen.style/p/mockup/iorwu8eo"],[42,"ユーザーアイコンをイラストから実写に変えた","2024-04-07",559,"https://listen.style/p/mockup/mxzvqtem"],[43,"映画「オッペンハイマー」と書籍「注文に時間がかかるカフェ」はオススメです","2024-04-14",658,"https://listen.style/p/mockup/xajjgiqb"],[44,"将来の夢について","2024-04-21",568,"https://listen.style/p/mockup/exsviimt"],[45,"趣味について","2024-04-28",752,"https://listen.style/p/mockup/byugucjx"],[46,"コナンよりYAIBAの世代、シェア型書店","2024-05-05",621,"https://listen.style/p/mockup/5nvwq7gg"],[47,"メジャー移籍した「ふつうの軽音部」、激励より承認が嬉しかった話","2024-05-12",638,"https://listen.style/p/mockup/t41ownkf"],[48,"営業電話に出たくない","2024-05-19",613,"https://listen.style/p/mockup/pid61ftd"],[49,"勉強している自分を録画する","2024-05-26",669,"https://listen.style/p/mockup/wt060ntn"],[50,"50回続けられました","2024-06-02",713,"https://listen.style/p/mockup/zmdqddhy"],[51,"充分に大切な言葉使い","2024-06-09",792,"https://listen.style/p/mockup/pv2jw20i"],[52,"2つのタイポ","2024-06-16",531,"https://listen.style/p/mockup/fiufigmo"],[53,"ダブルミーニングが好き","2024-06-23",298,"https://listen.style/p/mockup/k7bw7zkz"],[54,"自分の近況を提供できるチャネル","2024-06-30",652,"https://listen.style/p/mockup/dmmayhtt"],[55,"ポッドキャストのURLが複数ある問題","2024-07-07",709,"https://listen.style/p/mockup/q7jdnxfq"],[56,"他人を悪く言う人のことを悪く言わないでいられるか","2024-07-14",615,"https://listen.style/p/mockup/eohqjwnc"],[57,"有名人をさん付けするしない問題","2024-07-21",602,"https://listen.style/p/mockup/sxxyfvve"],[58,"「松岡まどか、起業します」と「子ども版 これで死ぬ」はオススメです","2024-07-28",664,"https://listen.style/p/mockup/fgbcap52"],[59,"体のメンテナンスにかける時間が年々増えている（※音質イマイチ）","2024-08-04",692,"https://listen.style/p/mockup/rarae5oi"],[60,"ボクはいいんだけどsugiweがなんて言うかな？","2024-08-11",892,"https://listen.style/p/mockup/qhv9cigs"],[61,"『たまにデザインFM』への感謝と、ポッドキャストの終わり方","2024-08-18",704,"https://listen.style/p/mockup/5nb4bhth"],[62,"実写ドラマ『七夕の国』と『寄生獣 ーザ・グレイー』はオススメです","2024-08-25",672,"https://listen.style/p/mockup/ujyqtibn"],[63,"舌下免疫療法、さん付け問題再び、次にくるマンガ大賞1位になった『ふつうの軽音部』","2024-09-01",518,"https://listen.style/p/mockup/cfea0nn0"],[64,"調整弁があると便利だけど嬉しくはない","2024-09-08",231,"https://listen.style/p/mockup/i0slocej"],[65,"謝罪より感謝","2024-09-15",525,"https://listen.style/p/mockup/eupxyngc"],[66,"書籍『ギネス世界記録』はオススメです","2024-09-22",418,"https://listen.style/p/mockup/vewzizzz"],[67,"部屋の模様替えはオススメです","2024-09-29",543,"https://listen.style/p/mockup/adr5dym8"],[68,"虎に翼ロスを免れる、映画『ミックステープ』からの『リンダリンダ』からの文化祭ライブ映像","2024-10-06",824,"https://listen.style/p/mockup/5z2x5nv6"],[69,"ブックサンタ2024、記憶を記録しておきたい","2024-10-13",518,"https://listen.style/p/mockup/d5hxglm0"],[70,"『三体』はどれを見ればいいのか","2024-10-20",581,"https://listen.style/p/mockup/k1ffhgu4"],[71,"Kaigi on Rails 2024 に参加した話","2024-10-27",595,"https://listen.style/p/mockup/dkkxvqiw"],[72,"LT登壇","2024-11-03",640,"https://listen.style/p/mockup/iwhcko34"],[73,"モブプロの方やらさせていただきました","2024-11-10",632,"https://listen.style/p/mockup/i15vrtsp"],[74,"漫画『ふつうの軽音部』から感じた音楽の漫画内での位置付けについて","2024-11-17",811,"https://listen.style/p/mockup/djjjqbfa"],[75,"クリスマスとジャズ歌手シャンソン歌手","2024-11-24",549,"https://listen.style/p/mockup/ibckjtcq"],[76,"アドベントカレンダーの季節","2024-12-01",553,"https://listen.style/p/mockup/xeuljbrk"],[77,"立て続けにYouTubeに色々アップしている","2024-12-09",601,"https://listen.style/p/mockup/nys5aikh"],[78,"ダイナミックマイク、こたつ、家族でプロジェクト","2024-12-15",660,"https://listen.style/p/mockup/3qnasehj"],[79,"mixi2から感じる小さなコミュニティの可能性","2024-12-22",1011,"https://listen.style/p/mockup/bzqzajzt"],[80,"2024年に始めたorずっと継続している習慣","2024-12-29",614,"https://listen.style/p/mockup/xqo56inm"],[81,"やりたいこと2025","2025-01-05",639,"https://listen.style/p/mockup/umrkcf0f"],[82,"愛知県方言クイズ（ゲスト：juneboku）","2025-01-12",2034,"https://listen.style/p/mockup/f3vemflp"],[83,"声日記っぽくなっている","2025-01-19",523,"https://listen.style/p/mockup/o3hl9swz"],[84,"帰り道に短めの収録","2025-01-27",290,"https://listen.style/p/mockup/judwc7sg"],[85,"略称は名前空間における名前の衝突で決まる？","2025-02-02",736,"https://listen.style/p/mockup/kkji4sul"],[86,"朝のルーティンをうまくやりたい","2025-02-09",401,"https://listen.style/p/mockup/vaiw0qru"],[87,"起きられないのは寒いから","2025-02-16",498,"https://listen.style/p/mockup/vicd67vb"],[88,"アニメ『チ。―地球の運動について―』とその主題歌『怪獣』（サカナクション）はオススメです","2025-02-23",738,"https://listen.style/p/mockup/qraawhi4"],[89,"一切歌わずに『怪獣』（サカナクション）の良さを語る","2025-03-02",644,"https://listen.style/p/mockup/w8dtygir"],[90,"僕らが日記を書く理由","2025-03-09",752,"https://listen.style/p/mockup/gym6hhfn"],[91,"私はできるしあなたもできる","2025-03-16",589,"https://listen.style/p/mockup/gkps8lee"],[92,"好きなコンテンツを2つ観終わってしまった","2025-03-23",716,"https://listen.style/p/mockup/qybzkfhd"],[93,"映画ドラえもん、ラジオじゃないのにラジオ、カレンダーアプリ同期に苦戦、チ。再び","2025-03-30",678,"https://listen.style/p/mockup/v0xl9egf"],[94,"ウンが良い話、本をこっそり置いておく話","2025-04-06",475,"https://listen.style/p/mockup/ks5plfby"],[95,"存在しない記憶、知識は人の為ならず？","2025-04-13",775,"https://listen.style/p/mockup/0dbc5n8a"],[96,"ヒノキ花粉、声の広報、横から失礼します","2025-04-20",505,"https://listen.style/p/mockup/crdqddbz"],[97,"hacktkさんと雑談","2025-04-28",2103,"https://listen.style/p/mockup/ofq5ugsl"],[98,"親知らず抜歯、書籍『センスの哲学』","2025-05-04",665,"https://listen.style/p/mockup/gp5zqzjz"],[99,"草とドラム読書","2025-05-11",560,"https://listen.style/p/mockup/dbaraevi"],[100,"小説『君のクイズ』はオススメです","2025-05-18",571,"https://listen.style/p/mockup/louebnuv"],[101,"PLAUD NotePinが来た","2025-05-25",695,"https://listen.style/p/mockup/go9eixsr"],[102,"フィヨブーファンブック、Living out loud","2025-06-01",654,"https://listen.style/p/mockup/eshoy5mw"],[103,"きのこの山、Obsidianもっと使いこなしたい","2025-06-08",600,"https://listen.style/p/mockup/vs9qekbj"],[104,"転売と総務、Claude Code","2025-06-15",923,"https://listen.style/p/mockup/ngebe78w"],[105,"あんぱん、学校公開、ネタ被り、OSS","2025-06-22",682,"https://listen.style/p/mockup/pem5qczm"],[106,"暑いのに蝉がいない、8時10分前問題","2025-06-29",594,"https://listen.style/p/mockup/uue337qt"],[107,"2025年にタピオカ、解約しやすいサービスは正義","2025-07-06",510,"https://listen.style/p/mockup/h7puxu5m"],[108,"お大事に、ポッドキャスト駆動開発","2025-07-13",516,"https://listen.style/p/mockup/o8kcmiwi"],[109,"早朝もくもく会、暑さ対策グッズ","2025-07-20",768,"https://listen.style/p/mockup/tntnzada"],[110,"OSSみたいな仕組みってソフトウェア以外でもあるのかな？","2025-07-28",689,"https://listen.style/p/mockup/yrapuzed"],[111,"映画短縮、日記の遅れ、解約引き留め施策","2025-08-03",540,"https://listen.style/p/mockup/gppixlcp"],[112,"新旧万博からの帰省中","2025-08-10",635,"https://listen.style/p/mockup/zev6lwnb"],[113,"超常現象や信仰への向き合い方","2025-08-17",654,"https://listen.style/p/mockup/i7gqybj2"],[114,"川柳おもしろい","2025-08-24",643,"https://listen.style/p/mockup/uugs606y"],[115,"非同期輪読会という概念","2025-08-31",755,"https://listen.style/p/mockup/pgyfzwtt"],[116,"偶然の出会いについて","2025-09-07",743,"https://listen.style/p/mockup/inmrocyh"],[117,"川柳とカラーバス効果","2025-09-14",664,"https://listen.style/p/mockup/tqozd2zt"],[118,"自分の声がどう聞こえているのかわからない問題、地域フェス良かった","2025-09-21",664,"https://listen.style/p/mockup/atgtl334"],[119,"Kaigi on Rails 2025 の帰り道に収録","2025-09-28",374,"https://listen.style/p/mockup/v9vekqib"],[120,"人生初の救急車・コロナ陽性","2025-10-06",635,"https://listen.style/p/mockup/fhe12pko"],[121,"認知的不協和の解消","2025-10-12",684,"https://listen.style/p/mockup/nv5ruowe"],[122,"ソーシャルフィードリーダー「rururu」の紹介","2025-10-19",648,"https://listen.style/p/mockup/vaugkamn"],[123,"シュレーディンガーのごん","2025-10-26",666,"https://listen.style/p/mockup/5tcfsbqj"],[124,"ドラマ『ストレンジャー・シングス』はオススメです","2025-11-02",615,"https://listen.style/p/mockup/7zahmf10"],[125,"自作サービス、近々LT登壇、アドカレの季節、分割キーボード慣れない","2025-11-09",576,"https://listen.style/p/mockup/ldnokk8z"],[126,"『ばけばけ』面白い、ドトールと高木正勝さん、妖怪川柳コンテスト終了と生成AI","2025-11-16",646,"https://listen.style/p/mockup/p7grqumq"],[127,"Webアプリをリリースできたのでスクール卒業、そして入会のきっかけについて","2025-11-23",704,"https://listen.style/p/mockup/rjx0tcsz"],[128,"TokyuRuby会議16の帰り道に収録","2025-11-30",541,"https://listen.style/p/mockup/2entbise"],[129,"最近観ている動画コンテンツ","2025-12-07",672,"https://listen.style/p/mockup/mbgpm3eg"],[130,"現在開発中のタイピング練習アプリの紹介、生成AIと学習のバランスについて","2025-12-15",953,"https://listen.style/p/mockup/ehpvexnr"],[131,"買ってよかったもの2025（LISTENアドベントカレンダー2025）","2025-12-21",940,"https://listen.style/p/mockup/z6wwxnjr"],[132,"2025年の振り返り（生成AI時代に自分で日記を書くのはおすすめです）","2025-12-28",948,"https://listen.style/p/mockup/qkvhmxcd"],[133,"年末年始の話と、2026年に習慣化したいこと","2026-01-04",519,"https://listen.style/p/mockup/od2qtjkx"],[134,"劇場版「進撃の巨人」復活上映、ほしいもの2025・2026","2026-01-11",628,"https://listen.style/p/mockup/bsvdqh3g"],[135,"コスパ、タイパ、メンパ、ラブパ","2026-01-18",708,"https://listen.style/p/mockup/8a79lvqb"],[136,"人とたくさん会っていた","2026-01-25",377,"https://listen.style/p/mockup/uo21sz8p"],[137,"音声入力にまたトライしたい","2026-02-01",559,"https://listen.style/p/mockup/z8eixezb"],[138,"Ruby Silver合格とAI時代における勉強の必要性について","2026-02-08",640,"https://listen.style/p/mockup/1yuw9fuw"],[139,"花粉を感じ始める、映画を面白くする腕力","2026-02-15",486,"https://listen.style/p/mockup/t56sefry"],[140,"劇場版「進撃の巨人」4DX版、めちゃくちゃすごかった","2026-02-22",667,"https://listen.style/p/mockup/sp6pc7h6"],[141,"早起きを取り戻したい、5秒日記からの交換日記","2026-03-01",715,"https://listen.style/p/mockup/5ttiir1x"],[142,"開発中毒、生成AI開発情報のキャッチアップしたい","2026-03-08",622,"https://listen.style/p/mockup/j1nw1gmi"],[143,"4月から就職してWebエンジニアになります（ゲスト：juneboku）","2026-03-16",4101,"https://listen.style/p/mockup/jldt3umi"],[144,"公開交換日記アプリ「coconikki」の紹介","2026-03-22",300,"https://listen.style/p/mockup/751mrmly"],[145,"『ばけばけ』良かった、前回・前々回の振り返り","2026-03-29",747,"https://listen.style/p/mockup/jtsydnn5"],[146,"娘とクッキー作った、家族のAI利用状況","2026-04-05",443,"https://listen.style/p/mockup/ysqraqab"],[147,"次の勉強習慣と朝の挨拶投稿文を考える","2026-04-12",552,"https://listen.style/p/mockup/cabamrkl"],[148,"娘と本屋へ／秘書AI準備","2026-04-19",502,"https://listen.style/p/mockup/94wcu8nc"],[149,"Geminiと遊ぶ娘／パーソナライズド広告","2026-04-26",538,"https://listen.style/p/mockup/cjaxazuw"],[150,"パブロフの柴犬／モックラ150回配信に寄せて","2026-05-03",574,"https://listen.style/p/mockup/bvypxapi"],[151,"大学のゼミ同期会の帰り","2026-05-10",526,"https://listen.style/p/mockup/8jqjilcl"],[152,"『Dr.STONE』はオススメです／AIエージェントに人格を憑依させる","2026-05-17",688,"https://listen.style/p/mockup/ztxnqc1g"],[153,"自作日記アプリはデジタル庭いじり","2026-05-24",590,"https://listen.style/p/mockup/vyh9zojz"],[154,"『マンダロリアン』はオススメです／名作はシリーズの初めから見なくてもいいのかもしれない","2026-05-31",514,"https://listen.style/p/mockup/pflvj5no"],[155,"映画『スター・ウォーズ／マンダロリアン・アンド・グローグー』観てきた／LLM Wikiの準備","2026-06-07",632,"https://listen.style/p/mockup/qmvqaqe2"],[156,"『文具女子博2026』に行ってきた／「文具女子博」に代わるネーミング案","2026-06-14",577,"https://listen.style/p/mockup/0mneuwz8"],[157,"映画『プロジェクト・ヘイル・メアリー』はオススメです／『進撃の巨人』の次に見るアニメ","2026-06-21",532,"https://listen.style/p/mockup/pflsdsyy"],[158,"アニメ『彼方のアストラ』はオススメです／バイブコーディングで勉強","2026-06-28",578,"https://listen.style/p/mockup/odohfyfa"],[159,"早起きができなくなってきた","2026-07-05",503,"https://listen.style/p/mockup/twb8vhiu"]];
+const MILESTONES = new Set([0,10,50,82,100,104,120,127,143,144,150,159]);
+const MS_NOTE = {0:"番組スタート",10:"配信10回",50:"50回・親が聴いてくれていた",82:"初ゲスト回（方言クイズ）",100:"配信100回",104:"Claude Code初登場",120:"人生初の救急車",127:"フィヨルドブートキャンプ卒業",143:"就職発表（68分）",144:"coconikki発表",150:"配信150回",159:"3年目最終回"};
+
+const strip = document.getElementById('strip');
+const tt = document.getElementById('tooltip');
+const maxSec = Math.max(...EPS.map(e=>e[3]));
+EPS.forEach(e=>{
+  const [num,title,date,sec,link] = e;
+  const b = document.createElement('button');
+  b.className = 'bar' + (MILESTONES.has(num) ? ' milestone':'');
+  b.style.height = Math.max(4, Math.round(Math.sqrt(sec/maxSec)*100)) + '%';
+  b.setAttribute('aria-label', `${num}. ${title}（${date}・${fmt(sec)}）`);
+  b.addEventListener('pointerenter', ev=>show(ev,num,title,date,sec));
+  b.addEventListener('pointermove', move);
+  b.addEventListener('pointerleave', hide);
+  b.addEventListener('focus', ev=>{const r=b.getBoundingClientRect(); show({clientX:r.x,clientY:r.y},num,title,date,sec);});
+  b.addEventListener('blur', hide);
+  b.addEventListener('click', ()=>window.open(link,'_blank','noopener'));
+  strip.appendChild(b);
+});
+function fmt(s){const m=Math.floor(s/60);return m>=60?`${Math.floor(m/60)}時間${m%60}分`:`${m}分${s%60}秒`}
+function show(ev,num,title,date,sec){
+  tt.innerHTML = `<b>${num}. ${escapeHtml(title)}</b><div class="tt-meta">${date} · ${fmt(sec)}${MS_NOTE[num]?` ／ ${MS_NOTE[num]}`:''}</div>`;
+  tt.style.display='block'; move(ev);
+}
+function move(ev){
+  const pad=14, w=tt.offsetWidth, h=tt.offsetHeight;
+  let x=ev.clientX+pad, y=ev.clientY-h-pad;
+  if(x+w>innerWidth-8) x=ev.clientX-w-pad;
+  if(y<8) y=ev.clientY+pad;
+  tt.style.left=x+'px'; tt.style.top=y+'px';
+}
+function hide(){tt.style.display='none'}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+/* theme bars */
+const THEMES=[["ポッドキャスト・発信",76],["プログラミング・技術",46],["子育て・家族",42],["健康・生活習慣",41],["映像作品（映画・アニメ・ドラマ）",39],["本・漫画",39],["日記・記録",37],["ことば・言語",31],["買い物・モノ",22],["AI・生成AI",19],["音楽",16]];
+const bars=document.getElementById('bars');
+THEMES.forEach(([name,v])=>{
+  const row=document.createElement('div'); row.className='brow';
+  row.innerHTML=`<span class="lbl">${name}</span><span class="track"><span class="fill" style="width:${(v/76*100).toFixed(1)}%"></span></span><span class="val">${v}</span>`;
+  bars.appendChild(row);
+});
+
+/* slope chart */
+const SLOPE=[
+  {name:"ポッドキャスト・発信", vals:[36,20,20], c:"var(--s1)"},
+  {name:"プログラミング・技術", vals:[9,13,24], c:"var(--s4)"},
+  {name:"日記・記録", vals:[11,9,17], c:"var(--s2)"},
+  {name:"AI・生成AI", vals:[1,4,14], c:"var(--s3)"}
+];
+const svg=document.getElementById('slope');
+const W=640,H=360,L=60,R=200,T=30,B=40;
+const xs=[L,(L+W-R)/2,W-R], ymax=40;
+const y=v=>T+(H-T-B)*(1-v/ymax);
+let g='';
+/* gridlines */
+[0,10,20,30,40].forEach(v=>{
+  g+=`<line x1="${L-10}" y1="${y(v)}" x2="${W-R+20}" y2="${y(v)}" stroke="var(--grid)" stroke-width="1"/>`;
+  g+=`<text x="${L-18}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--muted)" font-variant-numeric="tabular-nums">${v}</text>`;
+});
+["1年目","2年目","3年目"].forEach((lab,i)=>{
+  g+=`<text x="${xs[i]}" y="${H-14}" text-anchor="middle" font-size="12" fill="var(--muted)">${lab}</text>`;
+});
+SLOPE.forEach(s=>{
+  const pts=s.vals.map((v,i)=>`${xs[i]},${y(v)}`).join(' ');
+  g+=`<polyline points="${pts}" fill="none" stroke="${s.c}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  s.vals.forEach((v,i)=>{
+    g+=`<circle cx="${xs[i]}" cy="${y(v)}" r="4.5" fill="${s.c}" stroke="var(--surface)" stroke-width="2"/>`;
+  });
+  const last=s.vals[2];
+  g+=`<text x="${xs[2]+14}" y="${y(last)+4}" font-size="12.5" fill="var(--ink)" font-weight="700">${s.name} <tspan fill="var(--muted)" font-weight="400">${s.vals[0]}→${last}</tspan></text>`;
+});
+svg.innerHTML=g;
+const leg=document.getElementById('slope-legend');
+leg.innerHTML=SLOPE.map(s=>`<span><span class="sw" style="background:${s.c}"></span>${s.name}</span>`).join('');
+</script>
+
+</body>
+</html>
